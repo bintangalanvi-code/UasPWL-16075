@@ -2,30 +2,38 @@
 
 namespace App\Controllers;
 
-use CodeIgniter\Controller;
-use Dompdf\Dompdf;
+use App\Controllers\BaseController;
+use CodeIgniter\HTTP\ResponseInterface;
 
-class ProdukController extends Controller
+// 1. Panggil library Dompdf di sini
+use Dompdf\Dompdf;
+use Dompdf\Options;
+
+class ProdukController extends BaseController
 {
-    // 1. Ini fungsi untuk memunculkan HALAMAN UTAMA di browser (yang ada tombol merahnya)
     public function index()
     {
         return view('v_produk');
     }
 
-    // 2. Ini fungsi yang dipicu saat tombol merah diklik untuk download PDF
+    // 2. Tambahkan fungsi download PDF ini
     public function downloadPdf()
     {
-        $dompdf = new Dompdf();
-        
-        // Memanggil file tampilan khusus PDF
+        // Setup opsi Dompdf agar bisa membaca layout dengan baik
+        $options = new Options();
+        $options->set('isHtml5ParserEnabled', true);
+        $options->set('isRemoteEnabled', true);
+
+        $dompdf = new Dompdf($options);
+
+        // Ambil tampilan HTML dari file view khusus cetak (v_produk_pdf)
         $html = view('v_produk_pdf');
-        
+
         $dompdf->loadHtml($html);
-        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->setPaper('A4', 'portrait'); // Ukuran kertas A4 tegak
         $dompdf->render();
-        
-        // Otomatis mendownload file bernama dokumen-produk.pdf
-        $dompdf->stream('dokumen-produk.pdf', array("Attachment" => 1));
+
+        // Download otomatis file PDF-nya
+        return $dompdf->stream("halaman-produk.pdf", ["Attachment" => true]);
     }
 }

@@ -45,5 +45,12 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('pesanan/ubah/(:num)', 'Pesanan::ubah/$1');
     $routes->post('pesanan/update/(:num)', 'Pesanan::update/$1');
     $routes->get('pesanan/hapus/(:num)', 'Pesanan::hapus/$1');
+
+
+    $routes->get('cart', 'Cart::index');
+$routes->post('cart/insert', 'Cart::insert');
+$routes->post('cart/update', 'Cart::update');
+$routes->get('cart/remove/(:any)', 'Cart::remove/$1');
+$routes->get('cart/destroy', 'Cart::destroy');
     
 });

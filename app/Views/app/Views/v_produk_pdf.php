@@ -2,10 +2,6 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <!-- Tombol untuk memicu fungsi downloadPdf di ProdukController -->
-<a href="<?= base_url('produkcontroller/downloadPdf') ?>" class="btn btn-danger" style="padding: 10px 15px; background-color: #d9534f; color: white; text-decoration: none; border-radius: 4px;">
-    Mengubah Tampilan Web ke PDF
-</a>
     <title>Cetak Halaman Produk | Space Laundry</title>
     <style>
         body { font-family: sans-serif; font-size: 14px; color: #333; }
@@ -28,7 +24,6 @@
     <h3>Halaman Produk & Layanan</h3>
     <p>Berikut adalah rincian tampilan produk aktif pada sistem aplikasi Space Laundry.</p>
 
-    <!-- Isi dengan struktur tabel atau list produk kamu -->
     <table>
         <thead>
             <tr>
